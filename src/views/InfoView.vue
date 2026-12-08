@@ -19,7 +19,7 @@
 
         </section>
 
-        <!-- Information om webbplatsens syfte -->
+        <!--Information om webbplatsens syfte-->
         <section class="about-section">
 
             <h2>Om projektet</h2>
@@ -31,7 +31,7 @@
         </section>
 
         <!--Information om tekniken på webbplatsen-->
-        <section class="technology-section">
+        <section class="tech-section">
 
             <h2>Teknik och utveckling</h2>
 
