@@ -20,7 +20,5 @@ WEBBPLATSENS FOOTER
             </div>
 
             </div>
-
-        </div>
     </footer>
 </template>

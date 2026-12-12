@@ -12,7 +12,12 @@
 // Importerar gemensamma komponenter
 import Header from './components/Header.vue'
 import Footer from './components/Footer.vue'
+
+// Importerar RouterView från Vue Router
+// fungerar som platshållare där Vue visar vy som motsvarar den aktuella webbadressen.
+import { RouterView } from 'vue-router'
 </script>
+
 
 <template>
     <!-- Container för hela webbplatsens layout -->
