@@ -1,7 +1,33 @@
+
+<!--
+    App.vue
+    Huvudkomponent för GameShelf-applikationen.
+
+    Komponenten samlar webbplatsens gemensamma delar:
+    - Header och footer
+    - RouterView som visar den aktuella sidan.
+-->
+
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+// Importerar gemensamma komponenter
+import Header from './components/Header.vue'
+import Footer from './components/Footer.vue'
 </script>
 
 <template>
-  <HelloWorld />
+    <!-- Container för hela webbplatsens layout -->
+    <div class="app-container">
+
+        <!-- Visar header -->
+        <Header />
+
+        <!-- Visa innehåll aktuell sida -->
+        <main class="page-content">
+            <!-- RouterView LÄGG TILL SEN -->
+        </main>
+
+        <!-- Visar footer -->
+        <Footer />
+
+    </div>
 </template>
