@@ -12,15 +12,28 @@
         <h1>Min spelsamling</h1>
 
         <p>
-          Här hittar du alla spel i din samling. Lägg till nya favoriter och
-          håll koll på dina spel.
+          Här samlar du dina spel och håller koll på vilka äventyr du har på
+          gång. För visst behöver man en plats att hålla reda på backloggen
+          också?
         </p>
       </div>
     </section>
 
     <!-- Sektion för att lägga till ett nytt spel-->
     <section class="add-game-section">
-      <h2>Lägg till ett spel</h2>
+      <h2>Lägg till ett nytt spel</h2>
+      <p>
+        Ännu ett spel till samlingen? Vi dömer inte. Fyll i uppgifterna så
+        lägger vi till det på hyllan.
+      </p>
+
+      <!--  Din spelhylla
+
+        Antal spel: 0
+
+        Här visas dina spel. Förhoppningsvis fler än du hinner spela!   
+        
+        -->
 
       <!--SKAPA OCH LÄGG TILL FORMULÄRKOMPONENT-->
       <div class="game-form-container">
