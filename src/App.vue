@@ -25,7 +25,8 @@ import { RouterView } from "vue-router";
 
     <!-- Visa innehåll aktuell sida -->
     <main class="page-content">
-      <!-- RouterView LÄGG TILL SEN -->
+      <!-- RouterView för att visa de olika vyerna-->
+      <RouterView />
     </main>
 
     <!-- Visar footer -->

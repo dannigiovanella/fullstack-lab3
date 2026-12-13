@@ -1,0 +1,57 @@
+/* =============================
+   GRUNDSTYLING
+================================ */
+
+/* Variabler för färgpalett till webbplats*/
+:root {
+    --color-background: #171B1C;
+    --color-surface: #222B2B;
+    --color-accent: #75B7A0;
+    --color-highlight: #A4CFC0;
+    --color-text: #E9EFEB;
+    --color-text-muted: #AAB8B1;
+}
+
+/* Globala inställningar*/
+* {
+    box-sizing: border-box;
+}
+
+/*Färg, text och grundlayout*/
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/*Länkar*/
+a {
+    text-decoration: none;
+}
+
+/*Brödtext*/
+p {
+    max-width: 65ch;
+}
+
+/* ==============================
+   GEMENSAM LAYOUT FÖR ALLA VYER
+=================================*/
+
+/*Container för hela webbplatsen */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Container för sidornas innehåll*/
+.page-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    flex: 1;
+}
