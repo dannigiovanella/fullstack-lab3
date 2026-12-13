@@ -8,7 +8,7 @@
     <!--Container för innehållet-->
     <div class="header-container">
       <!--logotyp med länk till start -->
-      <a href="/" class="logo">GameShelf<span>.</span></a>
+      <RouterLink to="/" class="logo"> GameShelf</RouterLink>
 
       <!--Huvudmeny-->
       <nav class="main-nav">

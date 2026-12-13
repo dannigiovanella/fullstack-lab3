@@ -9,7 +9,7 @@
     --color-accent: #75B7A0;
     --color-highlight: #A4CFC0;
     --color-text: #E9EFEB;
-    --color-text-muted: #AAB8B1;
+    --color-text-secondary: #AAB8B1;
 }
 
 /* Globala inställningar*/
@@ -54,4 +54,132 @@ p {
     margin: 0 auto;
     padding: 2rem;
     flex: 1;
+}
+
+
+
+/* ==============================
+   HEADER OCH NAVIGERING
+=================================*/
+
+
+/*Headerns grundläggande layout*/
+.site-header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid rgba(164, 207, 192, 0.1);
+}
+
+/*Innehållet i hesder - Bredd och placering*/
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/*Logotyp*/
+.logo {
+    color: var(--color-text);
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+
+/*Navigeringsmenyn*/
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+/*Navigeringslänkar*/
+.nav-link {
+    color: var(--color-text-secondary);
+    transition: color 0.2s ease;
+}
+
+/*Hovereffekt*/
+.nav-link:hover {
+    color: var(--color-highlight);
+}
+
+/*Aktiv navlänk (detta håller vue koll på) */
+.nav-link.router-link-active {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+
+
+/* =====================
+   FOOTER
+========================*/
+
+/*Footerns grundläggande layout*/
+.site-footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid rgba(164, 207, 192, 0.1);
+}
+
+/*Footerns innehåll - Bredd och placering */
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/*Information i fottern*/
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+}
+
+/*logotyp i footern*/
+.footer-logo {
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+
+/*Namn och mejl*/
+.footer-info p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+
+
+
+
+
+
+
+/* =======================
+   RESPONSIVITER
+==========================*/
+
+/*Anpassningar för mindre skärmar under 600px */
+@media (max-width: 600px) {
+
+    /*HEADER*/
+
+    /*Placerar logotyp och navigering under varandra*/
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /*Minskar avståndet mellan navlänkar*/
+    .main-nav {
+        gap: 1.25rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }

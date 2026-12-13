@@ -7,9 +7,10 @@ WEBBPLATSENS FOOTER
   <footer class="site-footer">
     <!--Container för innehåll-->
     <div class="footer-container">
-      <!--Webbplatsens och författarens och länk till start-->
+      <!--Webbplatsens och författarens (mitt) namn och länk till start-->
       <div class="footer-info">
-        <a href="/" class="footer-logo">GameShelf<span>.</span></a>
+        <!--Länk till startsida-->
+        <RouterLink to="/" class="footer-logo"> GameShelf</RouterLink>
 
         <!-- Namn och mejl-->
         <p>Daniela Giovanella</p>
