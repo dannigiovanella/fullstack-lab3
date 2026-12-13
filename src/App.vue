@@ -23,11 +23,8 @@ import { RouterView } from "vue-router";
     <!-- Visar header -->
     <Header />
 
-    <!-- Visa innehåll aktuell sida -->
-    <main class="page-content">
-      <!-- RouterView för att visa de olika vyerna-->
-      <RouterView />
-    </main>
+    <!-- RouterView för att visa de olika vyerna-->
+    <RouterView />
 
     <!-- Visar footer -->
     <Footer />

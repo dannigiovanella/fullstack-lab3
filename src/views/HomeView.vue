@@ -10,33 +10,29 @@
       <!--Container för textinnehållet i hero-sektionen -->
       <div class="hero-content">
         <!--Huvudrubrik-->
-        <h1>Din spelsamling, på ett ställe.</h1>
+        <h1>En plats för alla spel du spelar, och alla du borde spela</h1>
 
         <!--Kort beskrivning av GameShelf-->
         <p>
-          GameShelf hjälper dig att samla, organisera och hålla koll på dina
-          spel. Skapa din egen digitala spelhylla och få en bättre överblick
-          över din samling.
+          Alla dina spel på ett ställe. Håll koll på vad du äger, vad du spelar
+          och vad du fortfarande intalar dig själv att du ska hinna med.
         </p>
-
-        <!--Länk till spelsamlingen -->
-        <a href="/collection" class="hero-button">Utforska spelsamlingen</a>
-      </div>
-
-      <!-- Bannerbild-->
-      <div class="hero-image">
-        <!-- LÄGG TILL BILD!! -->
       </div>
     </section>
 
     <!--Sektion med beskrivning av webbplats -->
     <section class="intro-section">
-      <h2>Samla dina spel</h2>
+      <h2>Alla spel förtjänar en plats</h2>
 
       <p>
-        Håll reda på vilka spel du äger, vilken plattform de finns på och vilka
-        spel du redan har klarat av.
+        Oavsett om spelet är avklarat, pågående eller har legat i backloggen
+        sedan 2018.
       </p>
+
+      <!--Länk till spelsamlingen -->
+      <RouterLink to="/collection" class="hero-button">
+        Visa min spelhylla
+      </RouterLink>
     </section>
   </main>
 </template>

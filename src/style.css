@@ -22,7 +22,7 @@ body {
     margin: 0;
     background-color: var(--color-background);
     color: var(--color-text);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
 }
 
@@ -150,15 +150,93 @@ p {
 /*Namn och mejl*/
 .footer-info p {
     margin: 0;
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
     font-size: 0.9rem;
 }
 
 
 
+/*=================
+   STARTSIDAN
+====================*/
 
+/* HERO */
+/* Herosektion med fullbredd */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-surface);
 
+    background-image:
+        linear-gradient(rgba(23, 27, 28, 0.55), rgba(23, 27, 28, 0.55)),
+        url("./assets/banner.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
+/*Innehåll i hero. Ovanpå bild*/
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    padding: 3rem 5rem;
+}
+
+/* Rubrik i hero*/
+.hero-content h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+/* Text i hero*/
+.hero-content p {
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Knapp i hero*/
+.hero-button {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    border-radius: 10px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+    margin-top: 2rem;
+    min-width: 460px;
+}
+
+/* Hovereffekt */
+.hero-button:hover {
+    background-color: var(--color-highlight);
+}
+
+/*INTROTEST PÅ STARTSIDA*/
+.intro-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+/*Rubrik i intro*/
+.intro-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* text i intre */
+.intro-section p {
+    margin: 0 auto;
+    color: var(--color-text-secondary);
+}
 
 
 /* =======================
@@ -181,5 +259,28 @@ p {
         gap: 1.25rem;
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    /*STARTSIDA*/
+
+    /* HERO */
+    .hero-section {
+        min-height: 350px;
+    }
+
+    .hero-content {
+        padding: 2rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    /*Knapp på startsida*/
+    .intro-section .hero-button {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
     }
 }
