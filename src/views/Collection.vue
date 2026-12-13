@@ -3,6 +3,11 @@
     Med lista på spel och formulär för att lägga till ett nytt spel
 -->
 
+<script setup>
+//Importerar formulärkomponenten
+import GameForm from "../components/GameForm.vue";
+</script>
+
 <template>
   <!--Huvudinnehåll för spelsamlingen-->
   <main class="collection-page">
@@ -37,7 +42,8 @@
 
       <!--SKAPA OCH LÄGG TILL FORMULÄRKOMPONENT-->
       <div class="game-form-container">
-        <!-- GameForm.vue med formulär-->
+        <!--Visar formulärkomponenten för att lägga till nya spel -->
+        <GameForm />
       </div>
     </section>
 

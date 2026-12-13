@@ -17,11 +17,29 @@ const rating = ref("");
 
 // Checkbox börjar false = inte ikryssad
 const completed = ref(false);
+
+
+//funktionen submitForm  körs när användaren skickar formuläret
+function submitForm() {
+  //Samlar formulärets värden i objektet newGame
+  //value används för att komma åt värdet i ref
+  const newGame = {
+    title: title.value,
+    platform: platform.value,
+    release_year: release_year.value,
+    rating: rating.value,
+    completed: completed.value,
+  };
+
+  // Skriver ut objektet i konsolen
+  console.log(newGame);
+}
 </script>
 
 <template>
   <!--Formulär för att lägga till ett spel-->
-  <form class="game-form">
+  <!--@submit.prevent lyssna r efter att formuläret skickas och förhindrar omladdninga av sida-->
+  <form class="game-form" @submit.prevent="submitForm">
     <!--Fält för spelets titel-->
     <!--v-model används som tvåvägskoppling. Uppdateras när användare skriver titel-->
 
