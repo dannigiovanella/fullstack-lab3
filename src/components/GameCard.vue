@@ -1,4 +1,3 @@
-
 <!--
     Komponent som representerar ett enskilt spel i GameShelf som ett card.
     Varje card ska visa spelets information och ska ha
@@ -6,35 +5,27 @@
 -->
 
 <template>
-    <!--Container för ett spelkort-->
-    <article class="game-card">
+  <!--Container för ett spelkort-->
+  <article class="game-card">
+    <!--Spel information-->
+    <div class="game-info">
+      <!--Titel-->
+      <h3>Spelets titel</h3>
 
-        <!--Spel information-->
-        <div class="game-info">
+      <!--Spelets plattform och utgivningsår-->
+      <div class="game-details">
+        <p>Plattform: PS5</p>
+        <p>Utgivningsår: 2026</p>
+      </div>
 
-            <!--Titel-->
-            <h3>Spelets titel</h3>
+      <!--Rating-->
+      <p class="game-rating">Betyg: 8.5</p>
 
-            <!--Spelets plattform och utgivningsår-->
-            <div class="game-details">
-                <p>Plattform: PS5</p>
-                <p>Utgivningsår: 2026</p>
-            </div>
+      <!--Visar om spelet är avklarat eller inte-->
+      <p class="game-status">Status: Ej avklarat</p>
+    </div>
 
-            <!--Rating-->
-            <p class="game-rating">
-                Betyg: 8.5
-            </p>
-
-            <!--Visar om spelet är avklarat eller inte-->
-            <p class="game-status">
-                Status: Ej avklarat
-            </p>
-
-        </div>
-
-        <!--Knapp för att ta bort spelet-->
-        <button class="delete-button">Ta bort</button>
-
-    </article>
+    <!--Knapp för att ta bort spelet-->
+    <button class="delete-button">Ta bort</button>
+  </article>
 </template>
