@@ -8,6 +8,10 @@
 // ref importeras från Vue och används för att skapa reaktiv data (håller reda på värdet och upptäcker när det ändras)
 import { ref } from "vue";
 
+//defineEmits är en vue-funktion som deklarerar vilka händelser en komponent kan skicka till sin förälder
+//add-game är händelsen som lägger till ett spel
+const emit = defineEmits(["add-game"]);
+
 // reaktiva variabler som håller reda på formulärets värden
 // ref används för att göra reaktiva värden. Fält börjar som tomma värden
 const title = ref("");
@@ -18,18 +22,23 @@ const rating = ref("");
 // Checkbox börjar false = inte ikryssad
 const completed = ref(false);
 
-
 //funktionen submitForm  körs när användaren skickar formuläret
+//Samlar formulärets värden i objektet newGame
+//value används för att komma åt värdet i ref
+//Number är javaScript-funktion som omvandlar värdet till ett tal för att API förväntar sig detta
 function submitForm() {
-  //Samlar formulärets värden i objektet newGame
-  //value används för att komma åt värdet i ref
+
   const newGame = {
     title: title.value,
     platform: platform.value,
-    release_year: release_year.value,
-    rating: rating.value,
+    release_year: Number(release_year.value),
+    // Kontrollerar om betygsfältet är tomt. vid tomt skickas null, annars omvandlas värdet till ett tal med Number (för API)
+    rating: rating.value === "" ? null : Number(rating.value),
     completed: completed.value,
   };
+
+  //emit skickar händelsen add-game till Collection med nya spelobjektet som information
+  emit("add-game", newGame);
 
   // Skriver ut objektet i konsolen
   console.log(newGame);
@@ -68,7 +77,7 @@ function submitForm() {
     </div>
 
     <!--Fält för spelets utgivningsår -->
-    <!--v-model används som tvåvägskoppling. Kopplar formulärfältet till den reaktiva variabeln release-year
+    <!--v-model används som tvåvägskoppling. Kopplar formulärfältet till den reaktiva variabeln release-year-->
     <div class="form-group">
       <label for="release_year">Utgivningsår</label>
       <input

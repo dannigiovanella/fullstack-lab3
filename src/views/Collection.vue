@@ -6,6 +6,19 @@
 <script setup>
 //Importerar formulärkomponenten
 import GameForm from "../components/GameForm.vue";
+
+//Importerar ref från Vue för reaktiv data
+import { ref } from "vue";
+
+//Skapar reaktiv lista som innehåller spelsamlingen
+//Listan börjar tom och uppdateras när nya spel läggs till
+// Funktion som tar emot ett nytt spel från GameForm
+//Lägger till det nya spelet med push i listan i variabeln games som hämtar värde från ref med value
+
+const games = ref([]);
+function addGame(newGame) {
+  games.value.push(newGame);
+}
 </script>
 
 <template>
@@ -32,18 +45,13 @@ import GameForm from "../components/GameForm.vue";
         lägger vi till det på hyllan.
       </p>
 
-      <!--  Din spelhylla
-
-        Antal spel: 0
-
-        Här visas dina spel. Förhoppningsvis fler än du hinner spela!   
-        
-        -->
-
-      <!--SKAPA OCH LÄGG TILL FORMULÄRKOMPONENT-->
+      <!--FORMULÄR-->
       <div class="game-form-container">
         <!--Visar formulärkomponenten för att lägga till nya spel -->
-        <GameForm />
+        <!--@add-game lyssnar efter händelsen från GameForm.
+         När händelsen skickas anropas funktionen addGameoch spelobjektet tas emot som argument
+        -->
+        <GameForm @add-game="addGame" />
       </div>
     </section>
 
@@ -59,6 +67,9 @@ import GameForm from "../components/GameForm.vue";
       <!--Container för spelkorten-->
       <div class="games-list">
         <!--GameCard.vue kommer här att användas för att visa varje enskilt spel som ett card-->
+
+
+        </div>
       </div>
     </section>
   </main>
