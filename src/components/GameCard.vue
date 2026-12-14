@@ -32,7 +32,7 @@ const emit = defineEmits(["update-game", "delete-game"]);
       </div>
 
       <!--Rating-->
-      <p class="game-rating">Betyg: {{ game.rating }}</p>
+      <p class="game-rating">Betyg: {{ game.rating ?? "Ej betygsatt" }}</p>
 
       <!--Visar om spelet är avklarat eller inte-->
       <!--Checkbox för att markera om spelet är avklarat
@@ -54,7 +54,7 @@ const emit = defineEmits(["update-game", "delete-game"]);
               })
             "
           />
-          Avklarat
+          <span>Avklarat</span>
         </label>
       </div>
     </div>

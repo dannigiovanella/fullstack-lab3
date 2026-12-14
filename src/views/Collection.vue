@@ -59,13 +59,8 @@ async function addGame(newGame) {
     //Hämtar det nytt spelobjekt från APIets svar. sparas i data
     const data = await response.json();
 
-    console.log("Nytt spel från API:", data);
-    console.log("Alla spel i listan:", games.value);
-
     //Lägger till det nya spelet i den reaktiva listan games
     games.value.push(data);
-
-    
 
     //Sparar ett bekräftelsemeddelande när spelet har lagts till med spelets titel
     addGameSuccess.value = `${data.title} har lagts till i spelsamlingen!`;
