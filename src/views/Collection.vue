@@ -26,7 +26,7 @@ function addGame(newGame) {
   games.value.push(newGame);
 }
 
-//UPPDATERA SPELETS STATUS (i API)
+//UPPDATERA SPELETS STATUS
 //Funktion som uppdaterar spelets status via API
 async function updateGame(updatedGame) {
   //Find hittar spelet i den  listan med dess id
@@ -69,6 +69,34 @@ async function updateGame(updatedGame) {
   } catch (error) {
     //Skriver ut eventuella fel i konsolen
     console.error("Fel vid uppdatering:", error);
+  }
+}
+
+
+//TA BORT SPEL
+//Funktion som tar bort ett spel via API
+async function deleteGame(id) {
+  try {
+    //Skickar DELETE-förfrågan till API med spelets id
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/${id}`,
+      {
+        method: "DELETE",
+      },
+    );
+
+    //Kontrollerar om anropet lyckats
+    if (!response.ok) {
+      throw new Error("Kunde inte ta bort spelet.");
+    }
+
+    //Tar bort spelet från den reaktiva listan
+    //filter skapar en ny lista med alla spel utom det med id som tagits bort
+    games.value = games.value.filter((game) => game.id !== id);
+
+  } catch (error) {
+    // Skriver ut eventuella fel i konsolen
+    console.error("Fel vid borttagning:", error);
   }
 }
 
@@ -144,12 +172,14 @@ onMounted(() => {
         :key="game.id" ger varje kort id
         :game="game" skickar spelobjektet till GameCard med propen game
         @update-game anropar funktionen som hanterar ändring av status på spel
+        @delete-game anropar funktion för att ta bort spel
         -->
         <GameCard
           v-for="game in games"
           :key="game.id"
           :game="game"
           @update-game="updateGame"
+          @delete-game="deleteGame"
         />
       </div>
     </section>

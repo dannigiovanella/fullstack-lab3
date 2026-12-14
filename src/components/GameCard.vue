@@ -13,7 +13,8 @@ defineProps({
 
 //defineEmits anger vilka händelser komponenten kan skicka. Sparas i variabeln emit
 //update-game används när spelets status ändras (avklarat eller inte avklarat)
-const emit = defineEmits(["update-game"]);
+//delete-game används när användare vill ta bort ett spel
+const emit = defineEmits(["update-game", "delete-game"]);
 </script>
 
 <template>
@@ -58,7 +59,12 @@ const emit = defineEmits(["update-game"]);
       </div>
     </div>
 
-    <!--Knapp för att ta bort spelet-->
-    <button class="delete-button">Ta bort</button>
+    <!--Knapp för att ta bort spelet
+    @click lyssnar efter klick av knapp
+    emit skickar händelsen till Collection
+    game.id skickar id på det spel som ska tas bort-->
+    <button class="delete-button" @click="emit('delete-game', game.id)">
+      Ta bort
+    </button>
   </article>
 </template>
