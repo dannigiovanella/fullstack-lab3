@@ -4,25 +4,58 @@
     en knapp för att ta bort spelet 
 -->
 
+<script setup>
+// defineProps är en vue-funktion som används för att ange vilken information komponenten kan ta emot
+//Komponenten tar emot ett spelobjekt med propen game
+defineProps({
+  game: Object,
+});
+
+//defineEmits anger vilka händelser komponenten kan skicka
+//update-game används när spelets status ändras (avklarat eller inte avklarat)
+const emit = defineEmits(["update-game"]);
+</script>
+
 <template>
   <!--Container för ett spelkort-->
   <article class="game-card">
     <!--Spel information-->
     <div class="game-info">
       <!--Titel-->
-      <h3>Spelets titel</h3>
+      <h3>{{ game.title }}</h3>
 
       <!--Spelets plattform och utgivningsår-->
       <div class="game-details">
-        <p>Plattform: PS5</p>
-        <p>Utgivningsår: 2026</p>
+        <p>Plattform: {{ game.platform }}</p>
+        <p>Utgivningsår: {{ game.release_year }}</p>
       </div>
 
       <!--Rating-->
-      <p class="game-rating">Betyg: 8.5</p>
+      <p class="game-rating">Betyg: {{ game.rating }}</p>
 
       <!--Visar om spelet är avklarat eller inte-->
-      <p class="game-status">Status: Ej avklarat</p>
+      <!--Checkbox för att markera om spelet är avklarat
+      :checked="game.completed" kopplar checkbox till spelets status
+      @change lyssnar efter förändringar
+      emit skickar händelsen till Collection
+      game.id anger vilket spel som uppdateras
+      $event.target.checked hämtar checkboxens nya värde (true eller false)
+      -->
+      <div class="game-status">
+        <label>
+          <input
+            type="checkbox"
+            :checked="game.completed"
+            @change="
+              emit('update-game', {
+                id: game.id,
+                completed: $event.target.checked,
+              })
+            "
+          />
+          Avklarat
+        </label>
+      </div>
     </div>
 
     <!--Knapp för att ta bort spelet-->

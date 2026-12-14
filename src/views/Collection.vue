@@ -7,6 +7,9 @@
 //Importerar formulärkomponenten
 import GameForm from "../components/GameForm.vue";
 
+//Importerar komponenten GameCard
+import GameCard from "../components/GameCard.vue";
+
 //Importerar ref från Vue för reaktiv data
 // onMounted är lifecycle hook som kör kod när komponent har skapats på sidan
 import { ref, onMounted } from "vue";
@@ -21,6 +24,12 @@ const games = ref([]);
 //Lägger till det nya spelet med push i listan i variabeln games som hämtar värde från ref med value
 function addGame(newGame) {
   games.value.push(newGame);
+}
+
+//Tar emot information om spelet status har ändrats
+function updateGame(updatedGame) {
+  //Skriver ut info i konsollen
+  console.log(updatedGame);
 }
 
 //HÄMTA FRÅN API
@@ -81,7 +90,6 @@ onMounted(() => {
       <div class="games-heading">
         <h2>Alla spel</h2>
 
-        <!--VISA HÄR HUR MÅNGA SPEL SOM FINNS I SAMLING (FIXA SENARE)-->
         <p class="game-count">
           Antal spel: <span>{{ games.length }}</span>
         </p>
@@ -91,11 +99,18 @@ onMounted(() => {
       <div class="games-list">
         <!--GameCard.vue kommer här att användas för att visa varje enskilt spel som ett card-->
 
-        <!-- TEST: TILLFÄLLIGTLoopar igenom alla spel i den reaktiva listan games -->
-        <div v-for="game in games" :key="game.id">
-          <!-- Visar spelets titel och plattform -->
-          <p>{{ game.title }} – {{ game.platform }}</p>
-        </div>
+        <!--Loopar igenom alla spel i den reaktiva listan games
+        v-for="game" in games skapar nytt spelkort
+        :key="game.id" ger varje kort id
+        :game="game" skickar spelobjektet till GameCard med propen game
+        @update-game anropar funktionen som hanterar ändring av status på spel
+        -->
+        <GameCard
+          v-for="game in games"
+          :key="game.id"
+          :game="game"
+          @update-game="updateGame"
+        />
       </div>
     </section>
   </main>
