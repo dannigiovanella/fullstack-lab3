@@ -3,7 +3,7 @@
     nya spel i GameShelf.
 -->
 
-<!--Inställningar för formulär-->
+<!--INSTÄLLNINGAR FÖR FORMULÄR-->
 <script setup>
 // ref importeras från Vue och används för att skapa reaktiv data (håller reda på värdet och upptäcker när det ändras)
 import { ref } from "vue";
@@ -19,18 +19,81 @@ const platform = ref("");
 const release_year = ref("");
 const rating = ref("");
 
-// Checkbox börjar false = inte ikryssad
+//Checkbox börjar false = inte ikryssad
 const completed = ref(false);
 
+//VALIDERING
+//Reaktiva variabler som håller reda på felmeddelanden i formuläret. Börjar som tomma värden
+const titleError = ref("");
+const platformError = ref("");
+const yearError = ref("");
+const ratingError = ref("");
+
+//SKICKA FORMULÄR
 //funktionen submitForm  körs när användaren skickar formuläret
 //Samlar formulärets värden i objektet newGame
 //value används för att komma åt värdet i ref
 //Number är javaScript-funktion som omvandlar värdet till ett tal för att API förväntar sig detta
 function submitForm() {
+  //Validering
+  //Tömmer tidigare felmeddelanden innan ny validering
+  titleError.value = "";
+  platformError.value = "";
+  yearError.value = "";
+  ratingError.value = "";
 
+  //Tar bort mellanslag i början och slutet av texten
+  //Resultat av trimmade värden sparas i cleanTitle och cleanPlatform
+  const cleanTitle = title.value.trim();
+  const cleanPlatform = platform.value.trim();
+
+  //Kontrollerar att användaren har angett titel, annars felmeddelande
+  if (!cleanTitle) {
+    titleError.value = "Du måste ange en speltitel.";
+  }
+
+  //Kontrollerar att användaren har angett plattform, annars felmeddelande
+  if (!cleanPlatform) {
+    platformError.value = "Du måste ange en plattform.";
+  }
+
+  //Kontrollerar att ett utgivningsår har angetts, ananrs felmeddelande
+  if (release_year.value === "") {
+    yearError.value = "Du måste ange ett utgivningsår.";
+  }
+  //Kontrollerar att utgivningsåret är ett heltal, annars felmeddelande
+  else if (!Number.isInteger(Number(release_year.value))) {
+    yearError.value = "Utgivningsåret måste vara ett heltal.";
+  }
+
+  //Kontrollerar om användaren har angett ett ratingvärde
+  //rating är frivilligt så det behövs bara kontrollera fältet om det innehåller ett värde
+  if (rating.value !== "") {
+    //Omvandlar rating från text till ett tal
+    const gameRating = Number(rating.value);
+
+    //Om värde angett kontrolleras att betyget ligger mellan 0 och 10
+    if (gameRating < 0 || gameRating > 10) {
+      ratingError.value = "Betyget måste vara mellan 0 och 10.";
+    }
+  }
+
+  //Kontrollerar om något av fälten har fått error
+  //Om minst ett fel finns avbryts funktionen
+  if (
+    titleError.value ||
+    platformError.value ||
+    yearError.value ||
+    ratingError.value
+  ) {
+    return;
+  }
+
+  //SKAPA SPELOBJEKT
+  //Skapar nytt spelobjket med formulätets värden
   const newGame = {
-    title: title.value,
-    platform: platform.value,
+    title: cleanTitle,
+    platform: cleanPlatform,
     release_year: Number(release_year.value),
     // Kontrollerar om betygsfältet är tomt. vid tomt skickas null, annars omvandlas värdet till ett tal med Number (för API)
     rating: rating.value === "" ? null : Number(rating.value),
@@ -46,12 +109,14 @@ function submitForm() {
 </script>
 
 <template>
-  <!--Formulär för att lägga till ett spel-->
-  <!--@submit.prevent lyssna r efter att formuläret skickas och förhindrar omladdninga av sida-->
-  <form class="game-form" @submit.prevent="submitForm">
-    <!--Fält för spelets titel-->
+  <!--
+  Formulär för att lägga till ett spel
+  @submit.prevent lyssna r efter att formuläret skickas och förhindrar
+  omladdninga av sida
+  novalidate stänger av HTMLS egna validering -->
+  <form class="game-form" @submit.prevent="submitForm" novalidate>
+    <!--TITEL-->
     <!--v-model används som tvåvägskoppling. Uppdateras när användare skriver titel-->
-
     <div class="form-group">
       <label for="title">Speltitel</label>
       <input
@@ -60,11 +125,22 @@ function submitForm() {
         name="title"
         placeholder="Ange spelets titel"
         v-model="title"
+        required
       />
+      <!--
+      Validering
+      v-if kontrollerar om det finns error
+      {{ titleError }} skriver ut felmeddelande för titeln
+      -->
+      <p v-if="titleError" class="error-message">
+        {{ titleError }}
+      </p>
     </div>
 
-    <!--Fält för spelets plattform-->
-    <!--v-model används som tvåvägskoppling. Kopplar formulärfältet till den reaktiva variabeln platform-->
+    <!--
+    PLATTFORM
+    v-model används som tvåvägskoppling. Kopplar formulärfältet till den
+    reaktiva variabeln platform -->
     <div class="form-group">
       <label for="platform">Plattform</label>
       <input
@@ -73,11 +149,22 @@ function submitForm() {
         name="platform"
         placeholder="Ex. PC eller PS5"
         v-model="platform"
+        required
       />
+
+      <!--Validering 
+      v-if kontrollerar om det finns error
+      {{ platformError }} skriver ut felmeddelande för plattform-->
+      <p v-if="platformError" class="error-message">
+        {{ platformError }}
+      </p>
     </div>
 
-    <!--Fält för spelets utgivningsår -->
-    <!--v-model används som tvåvägskoppling. Kopplar formulärfältet till den reaktiva variabeln release-year-->
+    <!--
+    UTGIVNINGSÅR
+    v-model används som tvåvägskoppling. Kopplar formulärfältet till den reaktiva variabeln release-year
+    step="1" gör att fäl ska innehålla heltal
+    -->
     <div class="form-group">
       <label for="release_year">Utgivningsår</label>
       <input
@@ -86,13 +173,25 @@ function submitForm() {
         name="release_year"
         placeholder="Ange utgivningsår"
         v-model="release_year"
+        required
+        step="1"
       />
+
+      <!--Validering 
+      v-if kontrollerar om det finns error
+      {{ yearError }} skriver ut felmeddelande för utgivningsår-->
+      <p v-if="yearError" class="error-message">
+        {{ yearError }}
+      </p>
     </div>
 
-    <!--Fält för spelets betyg-->
-    <!--Tillåter betyg med en decimal -->
-    <!--Minstavärde 0 och max 10-->
-    <!--v-model används som tvåvägskoppling. Kopplar formulärfältet till den reaktiva variabeln rating-->
+    <!--
+    BETYG
+    Tillåter betyg med en decimal
+    Minstavärde 0 och max 10
+    v-model används som tvåvägskoppling. Kopplar formulärfältet till den reaktiva variabeln rating
+    step="0.1" gör att det fungerar med decimaltal
+    -->
     <div class="form-group">
       <label for="rating">Betyg</label>
       <input
@@ -105,10 +204,19 @@ function submitForm() {
         step="0.1"
         v-model="rating"
       />
+
+      <!--Validering 
+      v-if kontrollerar om det finns error
+      {{ ratingError }} skriver ut felmeddelande för rating-->
+      <p v-if="ratingError" class="error-message">
+        {{ ratingError }}
+      </p>
     </div>
 
-    <!--Ruta för att ange om spelet är avklarat-->
-    <!--v-model används som tvåvägskoppling. Kopplar checkbox till den reaktiva variabeln completed-->
+    <!--
+    AVKLARAT?
+    v-model används som tvåvägskoppling. Kopplar checkbox till den reaktiva variabeln completed
+    -->
     <div class="form-group checkbox-group">
       <input
         type="checkbox"
