@@ -8,17 +8,38 @@
 import GameForm from "../components/GameForm.vue";
 
 //Importerar ref från Vue för reaktiv data
-import { ref } from "vue";
+// onMounted är lifecycle hook som kör kod när komponent har skapats på sidan
+import { ref, onMounted } from "vue";
 
 //Skapar reaktiv lista som innehåller spelsamlingen
 //Listan börjar tom och uppdateras när nya spel läggs till
+const games = ref([]);
+
+////// FUNKTIONER //////////
+
 // Funktion som tar emot ett nytt spel från GameForm
 //Lägger till det nya spelet med push i listan i variabeln games som hämtar värde från ref med value
-
-const games = ref([]);
 function addGame(newGame) {
   games.value.push(newGame);
 }
+
+//HÄMTA FRÅN API
+//Funktion som hämtar alla spel från API
+async function fetchGames() {
+  // Hämtar spel med fetch och hämtar URL til API från .env
+  const response = await fetch(import.meta.env.VITE_API_URL);
+
+  // Omvandlar json-datan till javascript-data. väntar in omvandlingen med await
+  const data = await response.json();
+
+  //Uppdaterar den reaktiva listan med spelen som hämtats från API
+  games.value = data;
+}
+
+// Kör funktionen fetchGames när komponent har monterats på sidan
+onMounted(() => {
+  fetchGames();
+});
 </script>
 
 <template>
@@ -61,14 +82,19 @@ function addGame(newGame) {
         <h2>Alla spel</h2>
 
         <!--VISA HÄR HUR MÅNGA SPEL SOM FINNS I SAMLING (FIXA SENARE)-->
-        <p class="game-count">Antal spel: <span>0</span></p>
+        <p class="game-count">
+          Antal spel: <span>{{ games.length }}</span>
+        </p>
       </div>
 
       <!--Container för spelkorten-->
       <div class="games-list">
         <!--GameCard.vue kommer här att användas för att visa varje enskilt spel som ett card-->
 
-
+        <!-- TEST: TILLFÄLLIGTLoopar igenom alla spel i den reaktiva listan games -->
+        <div v-for="game in games" :key="game.id">
+          <!-- Visar spelets titel och plattform -->
+          <p>{{ game.title }} – {{ game.platform }}</p>
         </div>
       </div>
     </section>
