@@ -26,10 +26,50 @@ function addGame(newGame) {
   games.value.push(newGame);
 }
 
-//Tar emot information om spelet status har ändrats
-function updateGame(updatedGame) {
-  //Skriver ut info i konsollen
-  console.log(updatedGame);
+//UPPDATERA SPELETS STATUS (i API)
+//Funktion som uppdaterar spelets status via API
+async function updateGame(updatedGame) {
+  //Find hittar spelet i den  listan med dess id
+  const game = games.value.find((game) => game.id === updatedGame.id);
+
+  //Skapar ett nytt spelobjekt med alla uppgifter och ersätter completed med det nya värdet
+  //...game kopierar värdet från befintligt objekt
+  const gameToUpdate = {
+    ...game,
+    completed: updatedGame.completed,
+  };
+
+  try {
+    //Skickar en PUT-förfrågan till API för det aktuella spelet
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/${updatedGame.id}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        //Omvandlar spelobjektet till json innan det skickas
+        body: JSON.stringify(gameToUpdate),
+      },
+    );
+
+    //kontrollerar om API anropet lyckats
+    if (!response.ok) {
+      throw new Error("Kunde inte uppdatera spelet.");
+    }
+
+    //Hämtar det uppdaterade spelet från svaret från API
+    const data = await response.json();
+
+    //Hittar spelets plats i listan med findIndex
+    const index = games.value.findIndex((game) => game.id === data.id);
+
+    //Ersätter det gamla spelobjektet med det uppdaterade
+    games.value[index] = data;
+  } catch (error) {
+    //Skriver ut eventuella fel i konsolen
+    console.error("Fel vid uppdatering:", error);
+  }
 }
 
 //HÄMTA FRÅN API

@@ -11,7 +11,7 @@ defineProps({
   game: Object,
 });
 
-//defineEmits anger vilka händelser komponenten kan skicka
+//defineEmits anger vilka händelser komponenten kan skicka. Sparas i variabeln emit
 //update-game används när spelets status ändras (avklarat eller inte avklarat)
 const emit = defineEmits(["update-game"]);
 </script>
