@@ -14,7 +14,7 @@
       <nav class="main-nav">
         <RouterLink to="/" class="nav-link">Hem</RouterLink>
         <RouterLink to="/collection" class="nav-link">Spelsamling</RouterLink>
-        <RouterLink to="/info" class="nav-link">Om oss</RouterLink>
+        <RouterLink to="/info" class="nav-link">Om</RouterLink>
       </nav>
     </div>
   </header>
