@@ -1,5 +1,8 @@
 # Laboration 3 - Skapa webbapplikation med Vue.js
 
+## Länk till webbapplikation:  
+https://fullstack-lab3.vercel.app/ 
+
 ## Gameshelf
 
 GameShelf är en webbapplikation byggd med Vue.js där användaren kan samla och hålla ordning på sina spel i en digital spelhylla. Applikationen gör det möjligt att få en överblick över sin spelsamling och hålla reda på bland annat speltitel, plattform, utgivningsår, betyg och vilka spel som är avklarade.
