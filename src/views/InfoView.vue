@@ -61,6 +61,13 @@
       </p>
 
       <p>
+        V-model används för two-way binding och innebär att data kan
+        synkroniseras mellan formulärfälten och komponentens reaktiva variabler.
+        Det gör att värdena uppdateras automatiskt när användaren skriver eller
+        ändrar i formuläret.
+      </p>
+
+      <p>
         För navigering mellan de olika vyerna används Vue Router som gör att
         användaren kan växla mellan vyer utan att applikationen behöver laddas
         om.
